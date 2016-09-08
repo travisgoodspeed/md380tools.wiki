@@ -10,6 +10,10 @@ MD380Tools is a collection of Python scripts and firmware patches the Tytera MD3
 
 Our firmware was initially ported to the [[MD380 Hardware]], but we will soon also support the [[MD390 GPS Hardware]].  Additional radios from Tytera and Connect Systems might also be supported in the future.
 
+# Firmware Development
+
+First you should install the right [[Compiler Toolchain]] and then learn how the [[Build Process]] works.  If you are using code which does not require hardware I/O registers, you might try first prototyping it in the [[MD380 Emulator]] on Linux.
+
 # Firmware Reverse Engineering
 
 We've been reverse engineering the MD380 firmware with IDA Pro and Radare2, as well as some homegrown tools that you'll find in the repository.
