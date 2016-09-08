@@ -8,15 +8,21 @@ MD380Tools is a collection of Python scripts and firmware patches the Tytera MD3
 
 # Usage and Introduction
 
+See README.md for build instructions to get started on Linux.
+
+Lady Ada has written some introductory documentation for using the project and the MD380 in Windows.
+https://learn.adafruit.com/tytera-md-380-dmr/
+
 # Support
 
 A few of us are on the `#md380` IRC channel on Freenode, and a user's mailing list is available through Google Groups.
 
 https://groups.google.com/forum/#!forum/md380tools
 
-# Hardware Documentation
 
-Our firmware was initially ported to the [[MD380 Hardware]], but we will soon also support the [[MD390 GPS Hardware]].  Additional radios from Tytera and Connect Systems might also be supported in the future.
+# Codeplug Format
+
+The MD380 stores its contacts and channels in an external SPI Flash chip.  You might need to know this [[Codeplug Format]] if you'd like to add support for changing those settings to a graphical channel editor, such as CHIRP.
 
 # Firmware Development
 
@@ -33,3 +39,7 @@ We've been reverse engineering the MD380 firmware with IDA Pro and Radare2, as w
 The firmware runs on an STM32F405 with 1MB of Flash and 192K of non-contiguous RAM.  Radio functions are managed by the [[C5000 Baseband]] chip, while the audio codec chip is emulated by a background process on the CPU.
 
 The [[Memory Map]] page describes the firmware layout.  [[Firmware Symbols]] explains how functions are identified within the firmware.  [[Graphics]] and [[Fonts]] have also been reverse engineered and improved.
+
+# Hardware Documentation
+
+Our firmware was initially ported to the [[MD380 Hardware]], but we will soon also support the [[MD390 GPS Hardware]].  Additional radios from Tytera and Connect Systems might also be supported in the future.
