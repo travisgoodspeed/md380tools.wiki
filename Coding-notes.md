@@ -6,6 +6,7 @@ The following defines are used for conditional compilation of firmware specific 
     #define FW_S12_020 1
 
 i.e.
+
     #ifdef FW_D02_032
        blah();
     #elif defined(FW_D13_020)
