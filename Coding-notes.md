@@ -19,7 +19,7 @@ i.e.
 
 The following defines are used for conditional compilation of hard specific code parts:
   
-    #define HW_MD380
-    #define HW_MD390
+    #define HW_MD380 1
+    #define HW_MD390 1
 
 
