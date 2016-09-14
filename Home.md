@@ -6,6 +6,10 @@ For now, it can only be edited by the project's collaborators.  Please be patien
 
 MD380Tools is a collection of Python scripts and firmware patches the Tytera MD380 and related digital radios.  Our firmware runs on both old and new codec hardware, and we will soon support devices with GPS.
 
+# Getting Started
+
+You need to either [[Build from Source]] or [[Download Firmware]] for your radio.  MD380 firmware versions can be confusing, so please read the instructions carefully.
+
 # Usage and Introduction
 
 See README.md for build instructions to get started on Linux.
