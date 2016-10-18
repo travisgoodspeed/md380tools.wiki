@@ -1,3 +1,7 @@
+# experimental
+
+Enables unstable, and otherwise unfinished features. This setting is reset every time the handset is turned on.
+
 # debug
 
 Enables output on the USB port. Consumes extra CPU power and thus battery charge.
