@@ -22,3 +22,7 @@ Currently:
 
 Not the same on every release.
 
+Netmon screen 3 shows a list of radiopackets decoded:
+* cs G 2046058->204 (= start of group call from 2046058 to 204)
+* ce G 2046058->204 (= end of group call from 2046058 to 204)
+* dh U 2043042->5057 (= datamessage from 2043042 to user 5057, which is the APRS gateway)
