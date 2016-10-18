@@ -16,7 +16,7 @@ Enables output on the USB port. Consumes extra CPU power and thus battery charge
 
 Also enables system parts, that only produce output on the USB port.
 
-# Netmon
+# Netmon / DevOnly!!
 
 Enables console style information screens, with internals from the handset. Controllable via hotkeys.
 
