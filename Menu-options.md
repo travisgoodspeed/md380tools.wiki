@@ -1,22 +1,22 @@
-# date format
+# Date Format
 
 Allows selection of different formats of the date line in idle screen. "Alt. format" shows the last destination id used in voice packets. "!" shows it was silent, not on speaker because id was not in rxlist
 
-# promisc
+# Promisc
 
 Allows listening to voice calls not in the rxlist.
 
-# experimental
+# Experimental
 
 Enables unstable, and otherwise unfinished features. This setting is reset every time the handset is turned on.
 
-# debug
+# Debug
 
 Enables output on the USB port. Consumes extra CPU power and thus battery charge.
 
 Also enables system parts, that only produce output on the USB port.
 
-# netmon
+# Netmon
 
 Enables console style information screens, with internals from the handset. Controllable via hotkeys.
 
