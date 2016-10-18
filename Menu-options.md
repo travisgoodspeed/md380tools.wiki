@@ -1,3 +1,11 @@
+# date format
+
+Allows selection of different formats of the date line in idle screen. "Alt. format" shows the last destination id used in voice packets. "!" shows it was silent, not on speaker because id was not in rxlist
+
+# promisc
+
+Allows listening to voice calls not in the rxlist.
+
 # experimental
 
 Enables unstable, and otherwise unfinished features. This setting is reset every time the handset is turned on.
