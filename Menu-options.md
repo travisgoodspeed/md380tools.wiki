@@ -3,3 +3,17 @@
 Enables output on the USB port. Consumes extra CPU power and thus battery charge.
 
 Also enables system parts, that only produce output on the USB port.
+
+# netmon
+
+Enables console style information screens, with internals from the handset. Controllable via hotkeys.
+
+Currently:
+5 clear syslog
+6 send syslog to USB (if debug enabled)
+7 show normal screen 
+8 show screen 1
+9 show screen 2
+# show screen 3
+Not the same on every release.
+
