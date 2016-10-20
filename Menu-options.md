@@ -10,7 +10,7 @@ Allows listening to voice calls not in the rxlist.
 
 Enables unstable, and otherwise unfinished features. This setting is reset every time the handset is turned on.
 
-# USB logging (was: Debug)
+# USB logging 
 
 Enables output on the USB port. Consumes extra CPU power and thus battery charge.
 
