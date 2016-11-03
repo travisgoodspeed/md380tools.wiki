@@ -21,7 +21,7 @@ Also enables system parts, that only produce output on the USB port.
 Enables console style information screens, with internals from the handset. Controllable via hotkeys. Not always the same on each release.
 
 ## 3 copy last received TG 
-Copies received TG (visible in Alt. format statusline) to the current TX TG
+Copies received TG (visible in Alt. format statusline) to the current TX TG. Allows any TG received during promiscuous mode to be temporary copied to the current contact.
 
 ## 5 clear syslog
 Clears syslog screen (netmon 3)
