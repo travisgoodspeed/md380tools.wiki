@@ -11,4 +11,4 @@ MD380 + GPS
 #Chierda D200
 its a MD380 clone
 difference to 380: R-SMA antenna and body-style
-
+![](https://cloud.githubusercontent.com/assets/22329165/20629224/ad56958c-b32a-11e6-9b59-b7467e67a7ce.jpg)
