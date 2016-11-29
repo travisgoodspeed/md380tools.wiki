@@ -22,6 +22,7 @@ Enables console style information screens, with internals from the handset. Cont
 
 ## 3 copy last received TG 
 Copies received TG (visible in Alt. format statusline) to the current TX TG. Allows any TG received during promiscuous mode to be temporary copied to the current contact.
+The copied TG persists, until the channel or zone is changed.
 
 ## 5 clear syslog
 Clears syslog screen (netmon 3)
