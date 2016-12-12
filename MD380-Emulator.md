@@ -71,10 +71,8 @@ dell13%
 The following example shows to convert wav to AMBE.
 
 ```
-
 sox demo.wav --bits 16 --encoding signed-integer -c1 -r 8000 -L demo.raw
 qemu-arm  ./md380-emu -e -i demo.raw -o demo.amb
-
 ```
 The file format output is [dsd](https://github.com/szechyjs/dsd) compatible. 
 
