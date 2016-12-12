@@ -3,7 +3,7 @@ The MD380 Emulator is a 32-bit ARM/Linux executable that has the MD380's firmwar
 # Compiling
 
 The emulator is compiled by an ARM/Linux cross compiler.
-
+To compile use a Debian/Testing machine with gcc-6-arm-linux-gnueabi and qemu.
 ```
 dell13% cd md380tools/emulator 
 dell13% make clean all
@@ -53,7 +53,7 @@ dell13%
 
 # AMBE Decoding
 
-As of this writing, the only useful thing the emulator does outside of development is AMBE audio decoding.  The following example shows an AMBE recording being decoded to WAV, just as you might do with DSD.  Encoding from WAV to AMBE will come soon.
+As of this writing, the only useful thing the emulator does outside of development is AMBE audio decoding.  The following example shows an AMBE recording being decoded to WAV, just as you might do with DSD.
 
 ```
 ./md380-emu -d -i sample.amb -o out.raw 
@@ -66,3 +66,5 @@ dell13% file out.wav
 out.wav: RIFF (little-endian) data, WAVE audio, Microsoft PCM, 16 bit, mono 8000 Hz
 dell13% 
 ```
+
+See Makefile for more documentation.
