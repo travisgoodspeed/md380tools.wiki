@@ -13,3 +13,6 @@ TODO Extract the registers from the datasheet and list them here for convenience
 ## Related Chips
 
 HR also offers a HR V3000 voice codec chip, which is just a reprogrammed STM32F303.  The MD380 omits this chip, but instead emulates the audio codec in the STM32F405 that doubles as the primary CPU.
+
+## Other sources
+http://www.qsl.net/dl4yhf/RT3/HR_C5000_english.html
