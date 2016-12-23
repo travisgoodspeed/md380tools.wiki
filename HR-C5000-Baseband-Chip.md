@@ -8,6 +8,10 @@ Note that some registers are missing and some sections of text are incomplete.  
 
 ## Register List
 
+| Type | Address |   | Name    |      |      |                      |
+|------|---------|---|---------|------|------|----------------------|
+| Reset | 0x00   | W | DMRnRst | 0x00 | Bit7 | 0 DMR Protocol Reset |
+
 TODO Extract the registers from the datasheet and list them here for convenience when reverse engineering.
 
 ## Related Chips
