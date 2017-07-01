@@ -250,3 +250,93 @@ ROM:080226E2                 POP     {R0,PC}
 ROM:080226E2 ; End of function sub_80226D2
 ```
 
+To import the symbols, we'll simply convert them over to the IDT
+format supported by IDA Pro.  A few rules to keep in mind:
+
+1) IDA defines functions as beginning at even addresses, but the
+linker needs odd addresses.
+
+2) Functions begin at odd address in Flash memory.  Items in RAM can
+begin at any address.
+
+3) `bool ida_name.set_name(ea, name)` lets us set the name of any
+object, but not a tail byte.
+
+
+This quick little python script produces an IDA Python script that'll take care
+of the import.
+
+```
+#!/usr/bin/python
+
+# This is a janky little parser for converting symbol files to IDA's
+# IDT format.  It's very specific to the MD380Tools project, and you
+# ought to rewrite it for use in your own projects.
+
+import sys;
+
+for l in sys.stdin:
+    words=l.strip().split();
+
+    try:
+        name=words[0];
+        adrstr=words[2];
+        adr=int(adrstr,16);
+
+        #Fix up addresses in Flash that look like functions.
+        if(adr&0xFF000000==0x08000000):
+            adr=adr&~1;
+
+        print("ida_name.set_name(0x%x,\"%s\");" % (adr,name))
+    except:
+        # Print warnings when our janky parser goes awry.
+        if len(words)>0:
+            print("#Warning in: %s\n"%l.strip());
+```
+
+Conveniently the output has one symbol per line, making it easy to
+grep or search the results.
+
+```
+x270% ./symbols2idt.py <symbols_d13.020 >loadsyms_d13.020.py      
+x270% head loadsyms_d13.020.py
+ida_name.set_name(0x800c188,"md380_create_main_menu_entry");
+ida_name.set_name(0x800c72e,"md380_create_menu_entry");
+ida_name.set_name(0x800ded8,"gfx_drawtext10");
+ida_name.set_name(0x800def6,"gfx_drawtext");
+ida_name.set_name(0x800df1a,"draw_datetime_row");
+ida_name.set_name(0x800e538,"draw_zone_channel");
+ida_name.set_name(0x800fc84,"md380_menu_entry_back");
+ida_name.set_name(0x80134a0,"Create_Menu_Utilies");
+ida_name.set_name(0x80136c0,"md380_menu_entry_programradio");
+ida_name.set_name(0x80156a4,"Create_Menu_Entry_RX_QRG_shown");
+x270% 
+``
+
+Running the script with `File`/`Script file` happily labels all the
+known functions and data, module a few objects that inconveniently
+overlap.
+
+```
+ROM:080226C0 Get_Welcome_Line1_from_spi_flash
+ROM:080226C0                 PUSH    {R7,LR}
+ROM:080226C2                 MOVS    R2, #0x14
+ROM:080226C4                 MOV.W   R1, #0x2040
+ROM:080226C8                 LDR.W   R0, =toplinetext ; "KK4VCZ    3147092   "
+ROM:080226CC                 BL      md380_spiflash_read
+ROM:080226D0                 POP     {R0,PC}
+ROM:080226D0 ; End of function Get_Welcome_Line1_from_spi_flash
+
+ROM:080226D2
+ROM:080226D2 Get_Welcome_Line2_from_spi_flash
+ROM:080226D2                 PUSH    {R7,LR}
+ROM:080226D4                 MOVS    R2, #0x14
+ROM:080226D6                 MOVW    R1, #0x2054
+ROM:080226DA                 LDR.W   R0, =(toplinetext+0x14) ; "3147092   "
+ROM:080226DE                 BL      md380_spiflash_read
+ROM:080226E2                 POP     {R0,PC}
+ROM:080226E2 ; End of function Get_Welcome_Line2_from_spi_flash
+```
+
+## Where to go from here?
+
