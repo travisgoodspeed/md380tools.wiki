@@ -311,7 +311,7 @@ ida_name.set_name(0x80134a0,"Create_Menu_Utilies");
 ida_name.set_name(0x80136c0,"md380_menu_entry_programradio");
 ida_name.set_name(0x80156a4,"Create_Menu_Entry_RX_QRG_shown");
 x270% 
-``
+```
 
 Running the script with `File`/`Script file` happily labels all the
 known functions and data, module a few objects that inconveniently
@@ -327,7 +327,6 @@ ROM:080226CC                 BL      md380_spiflash_read
 ROM:080226D0                 POP     {R0,PC}
 ROM:080226D0 ; End of function Get_Welcome_Line1_from_spi_flash
 
-ROM:080226D2
 ROM:080226D2 Get_Welcome_Line2_from_spi_flash
 ROM:080226D2                 PUSH    {R7,LR}
 ROM:080226D4                 MOVS    R2, #0x14
@@ -338,5 +337,27 @@ ROM:080226E2                 POP     {R0,PC}
 ROM:080226E2 ; End of function Get_Welcome_Line2_from_spi_flash
 ```
 
+If your license includes the HexRays decompiler for ARM32, you can
+also decompile the code.
+
+```
+int Get_Welcome_Line1_from_spi_flash()
+{
+  int v1; // [sp+0h] [bp-8h]@0
+
+  md380_spiflash_read(toplinetext, 0x2040, 20);
+  return v1;
+}
+```
+
 ## Where to go from here?
+
+Now that you have the firmware open in IDA, you can begin exploring
+and writing your own patches, which we write in C in the `applet/`
+directory.  Reverse engineering new pieces of code, you might create
+new features.
+
+By using our `symgrate` tool to migrate symbols over from older
+versions, you ought to be able to create symbol files for new firmware
+revisions.  This allows for new radio models to be supported.
 
