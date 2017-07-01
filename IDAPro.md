@@ -298,7 +298,7 @@ Conveniently the output has one symbol per line, making it easy to
 grep or search the results.
 
 ```
-x270% ./symbols2idt.py <symbols_d13.020 >loadsyms_d13.020.py      
+x270% ./symbols2idapy.py <symbols_d13.020 >loadsyms_d13.020.py      
 x270% head loadsyms_d13.020.py
 ida_name.set_name(0x800c188,"md380_create_main_menu_entry");
 ida_name.set_name(0x800c72e,"md380_create_menu_entry");
