@@ -250,8 +250,8 @@ ROM:080226E2                 POP     {R0,PC}
 ROM:080226E2 ; End of function sub_80226D2
 ```
 
-To import the symbols, we'll simply convert them over to the IDT
-format supported by IDA Pro.  A few rules to keep in mind:
+To import the symbols, we'll simply convert them over to an IDA Python
+script that assigns the symbol names.  A few rules to keep in mind:
 
 1) IDA defines functions as beginning at even addresses, but the
 linker needs odd addresses.
@@ -269,9 +269,9 @@ of the import.
 ```
 #!/usr/bin/python
 
-# This is a janky little parser for converting symbol files to IDA's
-# IDT format.  It's very specific to the MD380Tools project, and you
-# ought to rewrite it for use in your own projects.
+# This is a janky little parser for converting symbol files to an
+# IDA Python script.  It's very specific to the MD380Tools project,
+# and you ought to rewrite it for use in your own projects.
 
 import sys;
 
