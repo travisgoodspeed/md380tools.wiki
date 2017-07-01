@@ -1,4 +1,4 @@
-# Reversing with IDA Pro
+# Reversing MD380 Firmware with IDA Pro
 
 While Radare2 is our preferred tool for reverse engineering the Tytera
 firmware, IDA Pro is also handy.  This short document will show you
