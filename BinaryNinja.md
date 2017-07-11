@@ -16,7 +16,7 @@ to learn Binary Ninja scripting.  It can be found, perhaps with some
 cleanup, as `md380tools/playground/binaryninja` in the repo.
 
 ```
-git clone https://github.com/travisgoodspeed/binaryninja
+git clone https://github.com/travisgoodspeed/md380tools
 ```
 
 ## ARM and Thumb2
