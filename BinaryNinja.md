@@ -57,7 +57,7 @@ view of the executable.  You can find an example of this in the
 example that I forked for an MD380 loader.
 
 
-```
+```python
 from binaryninja.binaryview import BinaryView
 from binaryninja.architecture import Architecture
 from binaryninja.enums import SegmentFlag
@@ -174,7 +174,7 @@ extend the `init_thumb2()` function of our viewing class to include
 those interrupt handler addresses, and to give them names that
 indicate their status.
 
-```
+```python
             #Define other entries of the Interrupt Vector Table (IVT)
             for ivtindex in range(8,0x184+4,4):
                 ivector=struct.unpack("<L", self.hdr[ivtindex:ivtindex+4])[0]
@@ -223,7 +223,7 @@ we'll just define a plugin that opens a file dialog, then shotgun
 parses that file for all R2 definitions, importing them to the local
 database.
 
-```
+```python
 def importr2symbols(bv,filename):
     """Janky shotgun parser to import Radare2 symbols file to Binary Ninja."""
     f=open(filename,"r");
@@ -339,7 +339,7 @@ Then extend the Binary Ninja plugin to handle the GNU LD format used
 by this file.  We're shotgun parsing it, so arithmetic operations
 won't be handled.
 
-```
+```python
 def importldsymbols(bv,filename):
     """Janky parser to import a GNU LD symbols file to Binary Ninja."""
     f=open(filename,"r");
