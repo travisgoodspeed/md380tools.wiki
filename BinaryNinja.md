@@ -6,9 +6,10 @@ Howdy y'all,
 Binary Ninja is the latest serious competitor among reverse
 engineering CAD tools.  It might be more expensive than Radare2, but
 it's cheaper than IDA Pro and includes a very smooth UI and a clean,
-modern API.  Unfortunately, it can be very confusing to load raw
-firmware into the application; fortunately, this tutorial will get you
-up and running in a jiffy.
+modern API.  Unfortunately, Binary Ninja doesn't have dialogs for
+loading raw images to arbitrary addresses; fortunately, it's very easy
+to write a plugin that places things at the right addresses.  It's
+also easy to write plugins for importing symbols.
 
 The plugin described in this article was written in a weekend as a way
 to learn Binary Ninja scripting.  It can be found, perhaps with some
