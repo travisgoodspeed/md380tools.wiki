@@ -92,13 +92,10 @@ class MD380View(BinaryView):
         if ord(hdr[0x7]) != 0x08:
             # Second word is the reset vector, must be in Flash around 0x08000000.
             return False
-        #if struct.unpack("<H", hdr[0x15c:0x15e])[0] != crc16(hdr[0xc0:0x15c]):
-        #    return False
         return True
 
     def init_common(self):
         self.platform = Architecture["thumb2"].standalone_platform
-        #self.hdr = self.raw.read(0, 0x200)
         self.hdr = self.raw.read(0, 0x100001)
         print "Loaded %d bytes." % len(self.hdr)
 
