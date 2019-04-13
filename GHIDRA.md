@@ -125,6 +125,8 @@ read, and deselected after, we can guess that `FUN_0803152a` is really
 `md380_spiflash_enable` and `FUN_08031546` is really
 `md380_spiflash_disable` without even having to read their code.
 
+[[images/ghidra/spiflashcodes.png]]
+
 Using the `L` key in the decompiled view to define parameter,
 function, and variable names, we can come up with a much cleaning
 decompilation.  The `;` key allows you to mark comments.
