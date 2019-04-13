@@ -268,6 +268,8 @@ We can of course give it a clearer name and check for
 cross-references, in order to know which other functions use the
 second welcome line.
 
+[[images/ghidra/memorymap.png]]
+
 ```C
 void Get_Welcome_Line2_from_spi_flash(void){
   md380_spiflash_read((char *)u_3147092_2001e410,0x2054,0x14);
@@ -277,7 +279,6 @@ void Get_Welcome_Line2_from_spi_flash(void){
 
 ## Loading Symbols from Radare2
 
-Now that you know how to find your own functions, let's
 
 FINISHME
 
