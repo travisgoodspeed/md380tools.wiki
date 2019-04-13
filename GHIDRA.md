@@ -277,13 +277,37 @@ void Get_Welcome_Line2_from_spi_flash(void){
 }
 ```
 
-## Loading Symbols from Radare2
+## Loading Symbols from Radare2 or GNU LD.
+
+Now that we have learned to find our own functions, it might be a good
+time to import those that others have found.
+
+Among the many fine example scripts included with GHIDRA is
+`ImportSymbolsScript.py`, which takes a flat text file of symbol names
+and addresses to create labels in the open project.
+
+```Python
+#Imports a file with lines in the form "symbolName 0xADDRESS"
+#@category Data
+#@author 
+ 
+f = askFile("Give me a file to open", "Go baby go!")
+
+for line in file(f.absolutePath):  # note, cannot use open(), since that is in GhidraScript
+    pieces = line.split()
+    address = toAddr(long(pieces[1], 16))
+    print "creating symbol", pieces[0], "at address", address
+    createLabel(address, pieces[0], False)
+```
 
 
-FINISHME
+In the md380tools project, we use Radare2 symbols to mark what we
+think about an image and GNU LD scripts to mark those pieces that we
+actually link against.  Converting the GNU LD scripts with
+`symbols2ghidra.py <symbols_d03_020 >ghidrasyms.txt` is nice and easy,
 
-## Loading Symbols from GNU LD Scripts
 
+[[images/ghidra/importsymbolsscript.png]]
 
-FINISHME
+[[images/ghidra/loaded symbols.png]]
 
