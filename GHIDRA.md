@@ -50,7 +50,7 @@ poorly encrypted firmware updates on the Internet.)
 We must set the Language to little-endian ARM Cortex
 (`ARM:LE:32:Cortex`), and use the Options pane to set the proper
 loading address.  These images contain Flash memory beginning *after*
-the 768k bootloader, so we will need a loading address of 0x0800C000.
+the 48k bootloader, so we will need a loading address of 0x0800C000.
 
 [[images/ghidra/importfile.png]]
 
