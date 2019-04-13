@@ -279,7 +279,7 @@ void Get_Welcome_Line2_from_spi_flash(void){
 }
 ```
 
-## Loading Symbols from Radare2 or GNU LD.
+## Loading Symbols from GNU LD.
 
 Now that we have learned to find our own functions, it might be a good
 time to import those that others have found.
@@ -313,3 +313,17 @@ actually link against.  Converting the GNU LD scripts with
 
 [[images/ghidra/loadedsymbols.png]]
 
+## Have fun!
+
+From this quick tutorial you should see that it's easy to load MD380
+firmware and symbols into GHIDRA, and that the decompiler does an
+admirable job on the binary.
+
+You should also be careful to mark memory pages correctly, as they are
+necessary for the decompiler to produce clean, compact code.  Users
+working on shared projects must be sure to exclusively check out a
+file before changing the memory map or loading new regions.
+
+Cheers from Knoxville,
+
+--Travis KK4VCZ
