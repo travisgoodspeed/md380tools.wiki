@@ -311,5 +311,5 @@ actually link against.  Converting the GNU LD scripts with
 
 [[images/ghidra/importsymbolsscript.png]]
 
-[[images/ghidra/loaded symbols.png]]
+[[images/ghidra/loadedsymbols.png]]
 
