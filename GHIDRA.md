@@ -7,9 +7,30 @@ purchasing department, and many students use this as an opportunity to
 complain about IDA Pro's pricing, we should kindly focus instead on
 what nifty things might be done with this tool.
 
-These notes will show you how to load the firmware into GHIDRA, then
-import symbols from the md380tools reverse engineering project.
+The Tytera MD380, also sold under different brands and related model
+numbers, is a handheld radio popular with the digital DMR protocol in
+the amateur radio community.  A few years back, our merry little gang
+dumped this radio's firmware, reverse engineered it, and built the
+[md380tools](https://github.com/travisgoodspeed/md380tools) project to
+patch the firmware with additional features, such as a global user
+directory, promiscuous mode, and additional USB functions.
 
+These notes will show you how to load the MD380 radio's firmware into
+GHIDRA, then import symbols from the md380tools reverse engineering
+project.
+
+## Before You Begin
+
+To begin, you should have the MD380Tools source code, having compiled
+it to produce intermediate files, such as symbols and decrypted
+firmware images.  See the README if you don't already have an embedded
+ARM development toolchain.
+
+```
+% git clone https://github.com/travisgoodspeed/md380tools
+% cd md380tools
+% make release
+```
 
 ## Loading Firmware
 
